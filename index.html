@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de IMC</h1>
+            <p class="subtitle">Índice de Masa Corporal</p>
+        </header>
+
+        <main>
+            <div class="calculator-card">
+                <form id="imcForm">
+                    <div class="form-group">
+                        <label for="height">Altura (cm)</label>
+                        <input 
+                            type="number" 
+                            id="height" 
+                            placeholder="Ej: 175" 
+                            min="50" 
+                            max="300" 
+                            step="0.1"
+                            required
+                        >
+                        <span class="error-message" id="heightError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Peso (kg)</label>
+                        <input 
+                            type="number" 
+                            id="weight" 
+                            placeholder="Ej: 70" 
+                            min="10" 
+                            max="500" 
+                            step="0.1"
+                            required
+                        >
+                        <span class="error-message" id="weightError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-calculate">Calcular IMC</button>
+                </form>
+
+                <div id="result" class="result-container hidden">
+                    <div class="result-content">
+                        <p class="result-label">Tu IMC es:</p>
+                        <p class="result-value" id="imcValue">--</p>
+                        <p class="result-category" id="imcCategory">--</p>
+                        <p class="result-description" id="imcDescription">--</p>
+                        <button type="button" class="btn-reset" onclick="resetForm()">Nuevo Cálculo</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Tabla de Categorías</h2>
+                <table class="categories-table">
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>IMC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="category-underweight">
+                            <td>Bajo peso</td>
+                            <td>&lt; 18.5</td>
+                        </tr>
+                        <tr class="category-normal">
+                            <td>Peso normal</td>
+                            <td>18.5 - 24.9</td>
+                        </tr>
+                        <tr class="category-overweight">
+                            <td>Sobrepeso</td>
+                            <td>25.0 - 29.9</td>
+                        </tr>
+                        <tr class="category-obese">
+                            <td>Obesidad</td>
+                            <td>≥ 30.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 Calculadora de IMC | Para fines informativos únicamente</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
